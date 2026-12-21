@@ -3,18 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>aichat-dev</title>
+<title>aichat-dev · AI 探索实验室</title>
+<meta name="description" content="公共卫生 × AI：一个预防医学学生的 AI 探索实验室。">
 <style>
-body { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f6f8fa; color: #1f2328; }
-main { text-align: center; padding: 2rem; }
-h1 { margin: 0 0 1rem; font-size: 2rem; }
-p { margin: 0; color: #59636e; }
+  :root{--bg:#0b0e14;--panel:#121826;--line:#232c42;--text:#e8ecf4;--muted:#98a2b8;--accent:#6ea8fe;--accent2:#3ddc97}
+  *{box-sizing:border-box} body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#1b2a4d 0,transparent 60%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}
+  main{max-width:880px;margin:0 auto;padding:72px 24px 64px}
+  .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 14px;color:var(--accent2);font-size:13px;letter-spacing:.12em}
+  h1{font-size:clamp(36px,6vw,58px);line-height:1.15;margin:22px 0 14px}
+  h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);font-size:18px;max-width:640px;margin:0 0 44px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .card h2{font-size:17px;margin:0 0 8px}.card p{color:var(--muted);font-size:14px;margin:0}
+  .num{color:var(--accent);font-size:13px;letter-spacing:.15em}
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  .dot{color:var(--accent2)}
 </style>
 </head>
 <body>
 <main>
-<h1>aichat-dev</h1>
-<p>这里是 aichat-dev.loc.cc，站点建设中。</p>
+  <span class="tag">AICHAT-DEV · EST. 2026</span>
+  <h1>公共卫生 <span class="grad">× AI</span><br>探索实验室</h1>
+  <p class="lead">一个预防医学学生的 AI 实验场：把智能体、自动化和数据分析，用到真实的健康问题上。考研结束，探索继续。</p>
+  <div class="grid">
+    <section class="card"><div class="num">01</div><h2>AI 智能体</h2><p>个人助理、自动化工作流、工具调用——让 AI 真正替人干活，而不只是聊天。</p></section>
+    <section class="card"><div class="num">02</div><h2>健康数据</h2><p>流行病学与卫生统计的方法，遇上大模型与现代数据工具，会擦出什么火花。</p></section>
+    <section class="card"><div class="num">03</div><h2>实验记录</h2><p>新工具、新模型、新玩法，第一手试用与踩坑记录，慢慢往这里搬。</p></section>
+  </div>
+  <footer><span>aichat-dev.loc.cc</span><span><span class="dot">●</span> 建设中 · 2026</span></footer>
 </main>
 </body>
 </html>
