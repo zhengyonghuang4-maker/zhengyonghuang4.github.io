@@ -23,6 +23,15 @@
 .cat{color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:1px 10px}
 .soon{color:#ffb86b}h3{font-size:16.5px;line-height:1.45}p{color:var(--muted);font-size:14px}
 .cost{color:var(--text);font-size:13.5px}.card a{margin-top:auto;font-size:14px;font-weight:600}
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--accent2);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:" ▾"}
+details[open] summary::after{content:" ▴"}
+.detail{margin-top:10px;display:flex;flex-direction:column;gap:8px;font-size:13.5px}
+.detail b{color:var(--text);font-size:12.5px;letter-spacing:.04em}
+.detail p{font-size:13.5px}
+.detail .risk{color:#ffb86b}
 .empty{color:var(--muted);text-align:center;padding:60px 0}
 footer{margin-top:48px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}</style></head>
 <body><div class="wrap"><a class="back" href="./">← 返回主页</a>
@@ -67,7 +76,7 @@ function renderTabs(){
 function render(){
   renderTabs();
   const q=$("q").value.trim().toLowerCase(), ver=$("ver").value, sort=$("sort").value;
-  let list=DEALS.filter(d=>(cat==="all"||d.category===cat)&&(!ver||d.verification===ver)&&(!q||(d.title+" "+d.summary+" "+d.cost_label).toLowerCase().includes(q)));
+  let list=DEALS.filter(d=>(cat==="all"||d.category===cat)&&(!ver||d.verification===ver)&&(!q||(d.title+" "+d.summary+" "+d.cost_label+" "+(d.steps||"")+" "+(d.conditions||"")).toLowerCase().includes(q)));
   if(sort==="ending")list.sort((a,b)=>(a.end_date||"9999").localeCompare(b.end_date||"9999"));
   else if(sort==="value")list.sort((a,b)=>(b.value_usd||0)-(a.value_usd||0));
   else list.sort((a,b)=>(b.last_verified_at||"").localeCompare(a.last_verified_at||""));
@@ -77,8 +86,11 @@ function render(){
     const dl=daysLeft(d.end_date);
     const end=d.end_date?`<span class="${dl!==null&&dl<=7?"soon":""}">截止 ${d.end_date}${dl!==null&&dl<=7?`（剩${dl}天）`:""}</span>`:"<span>无公布截止日</span>";
     const url=d.official_url||d.source_url||"#";
+    const det=[["领取步骤",d.steps],["资格与条件",d.conditions],["适用地区",d.regions],["风险提示",d.risk_note]]
+      .filter(([,v])=>v).map(([k,v])=>`<div><b>${k}</b><p class="${k==="风险提示"?"risk":""}">${esc(v)}</p></div>`).join("");
     return `<article class="card"><div class="meta"><span class="cat">${esc(CATNAME[d.category]||d.category)}</span><span>${d.verification==="verified"?"✅ 已核实":"⏳ 待核实"}</span>${end}</div>
     <h3>${esc(d.title)}</h3><p>${esc(d.summary)}</p><p class="cost">${esc(d.cost_label)}</p>
+    ${det?`<details><summary>怎么领 · 资格与配置</summary><div class="detail">${det}</div></details>`:""}
     <a href="${esc(url)}" target="_blank" rel="noopener">官方/来源链接 →</a></article>`;
   }).join("");
 }
