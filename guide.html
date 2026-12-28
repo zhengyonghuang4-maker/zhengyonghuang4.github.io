@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT 注册 + Codex 下载全流程教程 v2 · aichat-dev</title>
+<meta name="description" content="面向国内新手的 ChatGPT 注册与 Codex 下载全流程教程 v2：没有 VPN、只有中国手机号、没有外币卡怎么办，场景分流+配图演示，一步一步照着做。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --surface:#0b1326;--on-surface:#dae2fd;--on-variant:#c4c7c8;
+    --primary:#ffffff;--on-primary:#2f3131;--secondary:#adc9eb;--accent:#ffd8e7;
+    --glass-1:rgba(255,255,255,.10);--glass-2:rgba(255,255,255,.20);
+    --edge:rgba(255,255,255,.20);
+    --r-lg:16px;--r-xl:24px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{color:var(--primary);min-height:100vh;overflow-x:hidden;
+    font-family:Inter,"Noto Sans SC",system-ui,"PingFang SC",sans-serif;
+    font-size:16px;font-weight:500;line-height:1.7;
+    background:
+      radial-gradient(900px 620px at 85% -6%,rgba(219,39,119,.55),transparent 62%),
+      radial-gradient(860px 640px at -8% 26%,rgba(126,34,206,.60),transparent 62%),
+      radial-gradient(980px 700px at 62% 108%,rgba(30,58,138,.85),transparent 65%),
+      linear-gradient(155deg,#1E3A8A 0%,#3B1470 46%,#0b1326 100%);
+    background-attachment:fixed}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;z-index:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+  .glass{background:var(--glass-1);border:1px solid var(--edge);border-radius:var(--r-lg);
+    backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);
+    box-shadow:0 8px 32px rgba(0,0,0,.10),inset 0 1px 0 rgba(255,255,255,.28)}
+  .glass-elevated{background:var(--glass-2);border:1px solid var(--edge);border-radius:var(--r-xl);
+    backdrop-filter:blur(40px) saturate(180%);-webkit-backdrop-filter:blur(40px) saturate(180%);
+    box-shadow:0 8px 32px rgba(0,0,0,.10),inset 0 1px 0 rgba(255,255,255,.38)}
+  nav{margin-top:24px;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .logo{font-weight:800;font-size:24px;letter-spacing:-.02em;color:var(--primary);text-decoration:none}
+  .logo em{font-style:normal;color:var(--accent)}
+  .nav-links{display:flex;gap:28px;font-size:14px;font-weight:600}
+  .nav-links a{color:var(--primary);text-decoration:none;opacity:.85;
+    text-shadow:0 2px 4px rgba(0,0,0,.15);transition:opacity .18s cubic-bezier(.22,1,.36,1)}
+  .nav-links a:hover{opacity:1}
+  .hero{padding:80px 0 40px;text-align:center}
+  .hero .kicker{color:var(--accent);font-size:14px;font-weight:700;letter-spacing:.12em;
+    text-shadow:0 2px 4px rgba(0,0,0,.15)}
+  h1{font-weight:800;font-size:clamp(40px,7vw,72px);line-height:1.12;letter-spacing:-.03em;
+    margin-top:16px;text-shadow:0 4px 32px rgba(0,0,0,.25)}
+  h1 .x{color:var(--accent)}
+  .lead{margin:24px auto 0;max-width:38em;font-size:18px;color:var(--on-surface)}
+  .meta{margin-top:36px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+  .meta .chip{padding:14px 24px;font-size:14px;font-weight:600;color:var(--on-surface)}
+  .meta .chip b{color:var(--primary)}
+  /* 全流程图 */
+  .flow{display:flex;align-items:stretch;gap:8px;margin:24px 0 8px;flex-wrap:wrap}
+  .flow .node{flex:1 1 110px;padding:16px 10px;text-align:center}
+  .flow .node b{display:block;font-size:15px}
+  .flow .node span{color:var(--on-variant);font-size:12px;font-weight:600}
+  .flow .arrow{align-self:center;color:var(--accent);font-weight:800;font-size:18px}
+  .toc{padding:28px;margin:16px 0}
+  .toc h2{font-size:16px;font-weight:700;margin-bottom:12px}
+  .toc ol{margin-left:20px;color:var(--on-surface);font-size:15px}
+  .toc a{color:var(--primary);text-decoration:none}
+  .toc a:hover{text-decoration:underline}
+  section.step{padding:36px;margin:16px 0}
+  .step-no{display:inline-block;background:var(--primary);color:var(--on-primary);
+    font-weight:800;font-size:13px;padding:4px 14px;border-radius:9999px;margin-bottom:16px}
+  section.step h2{font-weight:700;font-size:clamp(26px,4vw,36px);letter-spacing:-.02em;margin-bottom:16px;
+    text-shadow:0 2px 16px rgba(0,0,0,.2)}
+  section.step h3{font-size:19px;font-weight:700;margin:28px 0 8px}
+  section.step p{color:var(--on-surface);margin:12px 0}
+  section.step ul,section.step ol{margin:12px 0 12px 22px;color:var(--on-surface)}
+  section.step li{margin:8px 0}
+  section.step a{color:var(--accent);font-weight:700;text-decoration:none}
+  section.step a:hover{text-decoration:underline}
+  .warn{border-left:4px solid var(--accent);padding:14px 20px;margin:20px 0;
+    background:rgba(255,255,255,.08);border-radius:0 var(--r-lg) var(--r-lg) 0}
+  .warn b{color:var(--accent)}
+  .warn p{margin:4px 0}
+  .tip{border-left:4px solid var(--secondary);padding:14px 20px;margin:20px 0;
+    background:rgba(255,255,255,.08);border-radius:0 var(--r-lg) var(--r-lg) 0}
+  .tip b{color:var(--secondary)}
+  .tip p{margin:4px 0}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;
+    background:rgba(0,0,0,.28);padding:2px 8px;border-radius:8px;word-break:break-all}
+  /* 场景分流卡 */
+  .scenes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+  .scene{padding:24px}
+  .scene .tag{display:inline-block;background:var(--accent);color:#5b1030;font-weight:800;
+    font-size:13px;padding:2px 12px;border-radius:9999px;margin-bottom:10px}
+  .scene h3{margin:0 0 8px;font-size:17px}
+  .scene p,.scene li{font-size:14.5px;color:var(--on-surface)}
+  .scene ul{margin:8px 0 8px 18px}
+  .scene.wide{grid-column:1/-1}
+  /* 示意图 */
+  figure.demo{margin:24px 0;padding:20px}
+  figure.demo figcaption{margin-top:14px;color:var(--on-variant);font-size:13px;font-weight:600;text-align:center}
+  .mock{max-width:460px;margin:0 auto;background:rgba(11,19,38,.55);border:1px solid var(--edge);
+    border-radius:var(--r-lg);padding:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+  .mock .bar{display:flex;gap:6px;margin-bottom:18px}
+  .mock .bar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.35)}
+  .mock .url{flex:1;margin-left:8px;background:rgba(255,255,255,.12);border-radius:9999px;
+    font-size:12px;color:var(--on-surface);padding:2px 14px;font-weight:600}
+  .mock h4{font-size:19px;font-weight:800;text-align:center;margin-bottom:16px}
+  .mock .field{border:1px solid var(--edge);border-radius:12px;padding:12px 16px;color:var(--on-variant);
+    font-size:14px;margin-bottom:12px;background:rgba(255,255,255,.06)}
+  .mock .field.filled{color:var(--primary)}
+  .mock .btn-mock{background:var(--primary);color:var(--on-primary);font-weight:800;text-align:center;
+    border-radius:9999px;padding:12px;font-size:15px;margin-bottom:12px}
+  .mock .btn-ghost{border:1px solid var(--edge);text-align:center;border-radius:9999px;
+    padding:11px;font-size:14px;font-weight:700;margin-bottom:10px;color:var(--on-surface)}
+  .mock .sep{text-align:center;color:var(--on-variant);font-size:12px;margin:6px 0 12px}
+  .mock .codes{display:flex;gap:8px;justify-content:center;margin:6px 0 16px}
+  .mock .codes i{width:44px;height:54px;border:1px solid var(--edge);border-radius:12px;
+    display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;
+    font-size:20px;background:rgba(255,255,255,.06)}
+  .mock .mail{border:1px solid var(--edge);border-radius:12px;padding:14px 16px;margin-bottom:14px;
+    background:rgba(255,255,255,.06);font-size:14px;color:var(--on-surface)}
+  .mock .mail b{color:var(--primary)}
+  .mock .mail .code-big{font-size:26px;font-weight:800;letter-spacing:.3em;color:var(--accent)}
+  .mock .os-row{display:flex;gap:12px}
+  .mock .os{flex:1;border:1px solid var(--edge);border-radius:var(--r-lg);padding:18px 12px;text-align:center;
+    background:rgba(255,255,255,.06)}
+  .mock .os.hl{border-color:var(--accent);background:rgba(255,216,231,.12)}
+  .mock .os b{display:block;font-size:16px;margin-bottom:4px}
+  .mock .os span{color:var(--on-variant);font-size:12px;font-weight:600}
+  .mock .app{display:flex;gap:0;border:1px solid var(--edge);border-radius:12px;overflow:hidden}
+  .mock .side{width:38%;background:rgba(255,255,255,.07);padding:14px 12px}
+  .mock .side .item{padding:9px 12px;border-radius:10px;font-size:13.5px;font-weight:700;
+    color:var(--on-surface);margin-bottom:6px}
+  .mock .side .item.hl{background:var(--primary);color:var(--on-primary)}
+  .mock .main{flex:1;padding:16px;color:var(--on-surface);font-size:13.5px}
+  .mock .main .bubble{background:rgba(255,255,255,.10);border-radius:12px;padding:10px 14px;margin-bottom:10px}
+  .table-wrap{overflow-x:auto;margin:20px 0;border:1px solid var(--edge);border-radius:var(--r-lg)}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:640px}
+  th,td{padding:14px 16px;text-align:left;vertical-align:top;border-top:1px solid rgba(255,255,255,.14);color:var(--on-surface)}
+  th{background:rgba(255,255,255,.12);color:var(--primary);border-top:none;white-space:nowrap}
+  td b{color:var(--primary)}
+  .service-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+  .service-card{padding:24px}
+  .service-card h3{margin:0 0 8px}
+  .service-card p,.service-card li{font-size:14.5px;color:var(--on-surface)}
+  .service-card ul,.service-card ol{margin:8px 0 8px 18px}
+  .service-cta{padding:22px 26px;text-align:center;font-size:17px}
+  .service-cta b{color:var(--accent)}
+  .faq details{padding:20px 28px;margin:12px 0}
+  .faq summary{font-weight:700;font-size:17px;cursor:pointer}
+  .faq details p{color:var(--on-surface);margin-top:12px}
+  .faq a{color:var(--accent);font-weight:700;text-decoration:none}
+  .faq a:hover{text-decoration:underline}
+  footer{margin:64px 0 40px;padding:22px 28px;color:var(--on-variant);font-size:14px;font-weight:600}
+  footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  footer b{color:var(--primary)}
+  footer a{color:var(--primary);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  footer .disclaimer{margin-top:14px;font-weight:500;line-height:1.7}
+  @media(max-width:780px){
+    .nav-links{display:none}
+    .hero{padding:56px 0 32px}
+    section.step{padding:26px 22px}
+    .toc{padding:22px}
+    .faq details{padding:18px 22px}
+    .scenes{grid-template-columns:1fr}
+    .flow .arrow{display:none}
+    .flow .node{flex:1 1 30%}
+    .mock .codes i{width:38px;height:48px}
+    .service-grid{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .nav-links a{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="glass-elevated">
+    <a class="logo" href="index.html">aichat<em>-dev</em></a>
+    <div class="nav-links">
+      <a href="index.html">主页</a>
+      <a href="deals.html">羊毛福利站</a>
+      <a href="guide.html">GPT+Codex 教程</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <p class="kicker">新手全流程 v2 · 用本人真实信息</p>
+    <h1>ChatGPT 注册<br>+ <span class="x">Codex 下载</span></h1>
+    <p class="lead">没有 VPN、只有中国手机号、没有外币卡——先对号入座找到你的情况，再一步一步照着做，从注册到 Codex 跑起第一个任务。</p>
+    <div class="meta">
+      <span class="chip glass">预计耗时 <b>约 30 分钟</b></span>
+      <span class="chip glass">准备 <b>网络环境 + 常用邮箱</b></span>
+      <span class="chip glass">升级 Plus <b>可选</b></span>
+    </div>
+    <div class="flow" aria-label="全流程">
+      <div class="node glass"><span>STEP 0</span><b>准备</b></div><div class="arrow">→</div>
+      <div class="node glass"><span>STEP 1</span><b>注册</b></div><div class="arrow">→</div>
+      <div class="node glass"><span>STEP 2</span><b>Plus（可选）</b></div><div class="arrow">→</div>
+      <div class="node glass"><span>STEP 3</span><b>下载</b></div><div class="arrow">→</div>
+      <div class="node glass"><span>STEP 4</span><b>登录</b></div><div class="arrow">→</div>
+      <div class="node glass"><span>STEP 5</span><b>上手</b></div>
+    </div>
+  </header>
+
+  <section class="step glass-elevated" id="scenes">
+    <span class="step-no">先对号入座</span>
+    <h2>你是哪种情况？</h2>
+    <p>大多数人卡住的不是操作，而是条件对不上。先找到你的场景，看清要补什么，再往下走流程。</p>
+    <div class="scenes">
+      <article class="scene glass">
+        <span class="tag">场景 A</span>
+        <h3>已有稳定网络 + 常用邮箱</h3>
+        <p>最顺的情况：出口地区在 OpenAI 支持名单内（美国、日本、新加坡等），邮箱能收验证码。</p>
+        <p>→ 直接跳到<a href="#step1">第 1 步注册</a>，全程固定同一个节点不要来回切。</p>
+      </article>
+      <article class="scene glass">
+        <span class="tag">场景 B</span>
+        <h3>没有 VPN / 网络环境</h3>
+        <p>这是<b>前置条件</b>，绕不过去：ChatGPT 在中国大陆、香港不在 OpenAI 支持地区名单，页面打不开或提示地区不支持时，<b>不要反复重试注册</b>，越试风控越严。</p>
+        <p>先自查三件事：</p>
+        <ul>
+          <li>能否打开 <code>chatgpt.com</code> 且不报地区错误；</li>
+          <li>当前出口地区是否在支持名单内（香港不行）；</li>
+          <li>节点是否稳定、固定，不频繁跳地区。</li>
+        </ul>
+        <p>本站不推荐任何具体服务商。实在配不好，<b>需要一对一协助配置环境可联系站长</b>（见<a href="#service">一对一协助开通</a>）。</p>
+      </article>
+      <article class="scene glass wide">
+        <span class="tag">场景 C</span>
+        <h3>只有中国手机号（+86），没有美国号码</h3>
+        <p>先吃颗定心丸：<b>注册 ChatGPT 一般不需要手机验证</b>（OpenAI 官方说法）。邮箱验证完就能正常用网页版。</p>
+        <p>手机验证只可能出现在这些时刻：<b>打开 Codex 桌面端 / CLI 登录时、创建第一个 API key 时</b>；少数情况下 Plus 账号也会被要求验证。真弹出来时，规则很硬：</p>
+        <ul>
+          <li><b>+86 不被接受</b>；座机、VoIP、Google Voice、付费虚拟号都不支持；</li>
+          <li>只支持<b>支持地区的真实手机号</b>短信验证（其中 12 个国家可改用 WhatsApp 收码）；</li>
+          <li>同一个号码<b>最多验证 3 次</b>（最多绑 3 个账号）。</li>
+        </ul>
+        <p>处理路径，按顺序试：</p>
+        <ol>
+          <li><b>先注册、（可选）先开 Plus，再登录 Codex</b>——账号状态完整时有概率不弹手机验证；</li>
+          <li>弹了就用<b>自己长期持有的支持地区手机号</b>验证（比如留学/工作在外时办的号）；</li>
+          <li>没有的话<b>暂缓 Codex，先用网页版</b> ChatGPT，功能不受影响；</li>
+          <li>或联系 OpenAI 官方支持说明情况。</li>
+        </ol>
+        <div class="warn">
+          <p><b>关于接码平台，先说清风险。</b>一次性号码看着便宜，但：号码会被回收，以后找回账号、安全验证时收不到码；验证码送达率低，经常付了钱没码；用陌生人号码绑定的账号可能被封；平台通常不负责售后。<b>本站不提供、也不推荐任何接码服务。</b>账号是长期资产，别绑在一次性号码上。</p>
+        </div>
+      </article>
+      <article class="scene glass">
+        <span class="tag">场景 D</span>
+        <h3>没有外币卡</h3>
+        <p>Plus 支付分流（详见<a href="#step2">第 2 步</a>）：海外 Visa/Mastercard、iOS 美区内购、Google Play 内购，三选一；都没有就先用 Free 版，Codex 桌面端照样能跑（额度有限）。</p>
+        <p><b>不要找代充</b>，封号跑路风险见第 2 步。</p>
+      </article>
+      <article class="scene glass">
+        <span class="tag">场景 E</span>
+        <h3>只想用 Codex</h3>
+        <ul>
+          <li><b>Free 版</b>：桌面端可用，额度有限，适合先体验；</li>
+          <li><b>Plus</b>：额度更高，含云端任务，日常写代码够用；</li>
+          <li><b>CLI / IDE 扩展</b>：需要 Plus，或自己的 API key 按量付费。</li>
+        </ul>
+        <p>→ 注册完直接跳<a href="#step3">第 3 步下载</a>。</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="toc glass">
+    <h2>本页目录</h2>
+    <ol>
+      <li><a href="#scenes">先对号入座（场景 A–E）</a></li>
+      <li><a href="#step0">准备工作</a></li>
+      <li><a href="#step1">注册 ChatGPT 账号</a></li>
+      <li><a href="#step2">升级 Plus（可选）</a></li>
+      <li><a href="#step3">下载 Codex</a></li>
+      <li><a href="#step4">登录与上手</a></li>
+      <li><a href="#phone">长期海外手机号方案</a></li>
+      <li><a href="#service">一对一协助开通</a></li>
+      <li><a href="#faq">常见问题</a></li>
+    </ol>
+  </div>
+
+  <section class="step glass" id="step0">
+    <span class="step-no">第 0 步</span>
+    <h2>准备工作</h2>
+    <p>注册前把环境准备好，能省掉后面大半报错。逐项核对：</p>
+    <ul>
+      <li><b>稳定的网络环境</b>：出口地区在 OpenAI 支持名单内（美国、日本、新加坡等；<b>中国大陆、香港不支持</b>）。全程固定同一个节点，<b>不要频繁切换地区</b>，来回跳最容易触发风控。没有环境看<a href="#scenes">场景 B</a>。</li>
+      <li><b>一个常用邮箱</b>：能正常收验证码的就行；也可以直接用 Google / Apple 账号登录注册。邮箱以后是找回账号的关键，别用临时邮箱。</li>
+      <li><b>本人真实信息</b>：名字、年龄按真实情况填（需满 18 岁）。</li>
+      <li><b>（可选）支付方式</b>：打算开 Plus 的先看<a href="#step2">第 2 步</a>确认自己能走哪条支付路径。</li>
+    </ul>
+    <div class="tip">
+      <p><b>一个常见误解：</b>注册的门槛是网络出口地区，不是手机号。多数情况下注册不强制手机验证，邮箱验证完就能用。只有中国手机号的情况看<a href="#scenes">场景 C</a>。</p>
+    </div>
+  </section>
+
+  <section class="step glass" id="step1">
+    <span class="step-no">第 1 步</span>
+    <h2>注册 ChatGPT 账号</h2>
+    <p>三条路任选一条，推荐邮箱注册（账号独立、好找回）。</p>
+
+    <h3>路线一：邮箱注册（推荐）</h3>
+    <ol>
+      <li><b>点哪里</b>：打开 <a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a>，点右上角「免费注册 / Sign up」。</li>
+      <li><b>看到什么</b>：弹出登录/注册框，底部有邮箱输入框。填你的常用邮箱，点「继续」。</li>
+      <li><b>看到什么</b>：页面提示「检查你的收件箱」，OpenAI 已发一封带 6 位验证码的邮件。</li>
+      <li><b>点哪里</b>：去邮箱复制验证码，填回页面，点「继续」。</li>
+      <li><b>看到什么</b>：要求填名字和年龄，按真实信息填（18+），提交后直接进入聊天界面——注册完成。</li>
+    </ol>
+    <figure class="demo glass">
+      <div class="mock" role="img" aria-label="注册页示意图：邮箱输入框与继续按钮">
+        <div class="bar"><i></i><i></i><i></i><span class="url">chatgpt.com</span></div>
+        <h4>登录或注册</h4>
+        <div class="field filled">you@example.com</div>
+        <div class="btn-mock">继续</div>
+        <p class="sep">— 或 —</p>
+        <div class="btn-ghost">使用 Google 账号继续</div>
+        <div class="btn-ghost">使用 Apple 账号继续</div>
+      </div>
+      <figcaption>图 1 · 注册页示意图（非真实截图）：填邮箱 → 点「继续」，或用 Google / Apple 登录</figcaption>
+    </figure>
+    <figure class="demo glass">
+      <div class="mock" role="img" aria-label="邮箱验证码示意图">
+        <div class="bar"><i></i><i></i><i></i><span class="url">你的邮箱</span></div>
+        <div class="mail"><b>OpenAI</b> · 你的 ChatGPT 验证码<br><span class="code-big">483920</span><br>10 分钟内有效，不要把验证码告诉任何人。</div>
+        <div class="codes"><i>4</i><i>8</i><i>3</i><i>9</i><i>2</i><i>0</i></div>
+        <div class="btn-mock">继续</div>
+      </div>
+      <figcaption>图 2 · 邮箱验证码示意图（非真实截图）：把邮件里的 6 位数字填回注册页</figcaption>
+    </figure>
+    <p><b>卡住怎么办</b>：验证码没收到先翻垃圾邮件箱，等一两分钟再点重发，不要连点；页面报地区不支持说明出口地区不对，回<a href="#scenes">场景 B</a>自查，不要反复重试。</p>
+
+    <h3>路线二：Google 账号登录</h3>
+    <ol>
+      <li><b>点哪里</b>：注册框里点「Continue with Google」。</li>
+      <li><b>看到什么</b>：跳转 Google 登录页，选你的 Google 账号并授权。</li>
+      <li><b>看到什么</b>：回到 ChatGPT，补填名字和年龄（首次），进入聊天界面。</li>
+    </ol>
+    <p><b>卡住怎么办</b>：Google 登录页打不开多半是网络问题，先确认环境；注意以后登录也要走 Google，别忘了自己用的是哪条路。</p>
+
+    <h3>路线三：Apple 账号登录</h3>
+    <ol>
+      <li><b>点哪里</b>：注册框里点「Continue with Apple」。</li>
+      <li><b>看到什么</b>：跳转 Apple 登录，验证后可选择隐藏邮箱（Apple 会生成中转邮箱）。</li>
+      <li><b>看到什么</b>：回到 ChatGPT 补填信息，进入聊天界面。</li>
+    </ol>
+    <p><b>卡住怎么办</b>：隐藏邮箱时记住中转地址，以后找回账号要用；介意的话注册时选共享真实邮箱。</p>
+
+    <div class="warn">
+      <p><b>如果注册时就触发手机验证：</b>这不常见，通常和节点干净程度有关。换一个更干净稳定的节点、隔一段时间再试；+86 号填了也过不了，不要买接码号（风险见<a href="#scenes">场景 C</a>）。</p>
+    </div>
+    <p>注册成功后立刻做两件事：去设置里开启<b>双重验证（2FA）或 Passkey</b>；把登录方式（邮箱/Google/Apple）记下来。账号安全细节见 FAQ。</p>
+  </section>
+
+  <section class="step glass" id="step2">
+    <span class="step-no">第 2 步 · 可选</span>
+    <h2>升级 Plus</h2>
+    <p>免费版就能用，升级 Plus 是为了更高额度与云端任务。官方价格 <b>$20/月</b>（以官网为准）。三条支付路径：</p>
+    <h3>路径一：海外发行的 Visa / Mastercard</h3>
+    <ol>
+      <li><b>点哪里</b>：网页版左下角头像/设置 → 「升级套餐」，选 Plus。</li>
+      <li><b>看到什么</b>：支付页（Stripe），填卡号、有效期、账单地址。</li>
+      <li><b>看到什么</b>：支付成功后账号立即变 Plus，网页、App、Codex 全部同步生效。</li>
+    </ol>
+    <p><b>卡住怎么办</b>：国内银行双币卡常被 Stripe 拒绝，这是发卡地区限制，不是你操作错了；反复重试没用，换路径二/三。</p>
+    <h3>路径二：iOS 内购（美区 Apple ID）</h3>
+    <ol>
+      <li><b>准备</b>：美区 Apple ID，且账户有足够余额。</li>
+      <li><b>点哪里</b>：iPhone/iPad 上打开 ChatGPT 应用，登录同一账号，进设置点升级 Plus，走 App Store 内购。</li>
+      <li><b>看到什么</b>：Apple 扣款确认后 Plus 生效；注意续费也走 Apple，想停要在 App Store 订阅里取消。</li>
+    </ol>
+    <h3>路径三：Google Play 内购</h3>
+    <ol>
+      <li><b>点哪里</b>：Android 的 ChatGPT 应用内设置 → 升级 Plus，走 Google Play 支付。</li>
+      <li><b>看到什么</b>：Play 扣款确认后生效，续费/取消都在 Play 订阅管理里。</li>
+    </ol>
+    <div class="warn">
+      <p><b>不要找代充。</b>代充用的是别人的卡甚至黑卡，随时可能被退款封号，钱和账号一起没；跑路的也很多。自己的账号自己付，付不了就先用 Free 版。</p>
+    </div>
+    <div class="tip">
+      <p><b>顺序小技巧：</b>打算用 Codex 的，建议先开 Plus 再登录桌面端，账号状态完整时有概率跳过手机验证（见<a href="#scenes">场景 C</a>）。</p>
+    </div>
+  </section>
+
+  <section class="step glass" id="step3">
+    <span class="step-no">第 3 步</span>
+    <h2>下载 Codex</h2>
+    <p>先纠正一个过时信息：<b>2026 年 7 月起 Codex 已合并进 ChatGPT 桌面应用，没有单独的 Codex 安装包</b>。装好 ChatGPT 桌面应用，里面就有 Codex。官方入口：<a href="https://chatgpt.com/download" target="_blank" rel="noopener">chatgpt.com/download</a>（系统要求与版本以官网为准）。</p>
+    <figure class="demo glass">
+      <div class="mock" role="img" aria-label="下载页示意图：Windows 与 macOS 选择">
+        <div class="bar"><i></i><i></i><i></i><span class="url">chatgpt.com/download</span></div>
+        <h4>下载 ChatGPT 桌面应用</h4>
+        <div class="os-row">
+          <div class="os hl"><b>Windows</b><span>Microsoft Store</span></div>
+          <div class="os"><b>macOS</b><span>官网安装包</span></div>
+          <div class="os"><b>Linux</b><span>预览版</span></div>
+        </div>
+      </div>
+      <figcaption>图 3 · 下载页示意图（非真实截图）：按你的系统选，Windows 走 Microsoft Store</figcaption>
+    </figure>
+    <h3>Windows</h3>
+    <ol>
+      <li><b>点哪里</b>：打开下载页选 Windows，跳转 Microsoft Store 点「获取/安装」；或在终端运行 <code>winget install --id 9PLM9XGG6VKS -s msstore</code>。</li>
+      <li><b>看到什么</b>：Store 自动下载安装，开始菜单出现 ChatGPT。</li>
+      <li><b>要求</b>：Win10 19041 或更高，推荐 Win11。</li>
+    </ol>
+    <p><b>卡住怎么办</b>：Store 打不开/下载慢，先确认网络环境；winget 报错先更新「应用安装程序」。不要去第三方站下所谓的「离线包」。</p>
+    <h3>macOS</h3>
+    <ol>
+      <li><b>点哪里</b>：下载页选 macOS，下载安装包（.dmg）。</li>
+      <li><b>看到什么</b>：打开后把应用拖进「应用程序」文件夹，再从启动台打开。</li>
+      <li><b>要求</b>：macOS 14 或更高。</li>
+    </ol>
+    <p><b>卡住怎么办</b>：提示「无法验证开发者」时去系统设置 → 隐私与安全性里允许；确认安装包确实来自官网再放行。</p>
+    <h3>Linux（预览版）</h3>
+    <ol>
+      <li><b>点哪里</b>：下载页选 Linux，按发行版下 .deb / .rpm 包。</li>
+      <li><b>看到什么</b>：用包管理器安装后，应用列表里出现 ChatGPT。</li>
+    </ol>
+    <p><b>卡住怎么办</b>：预览版功能可能不全，依赖报错先看官网说明；装不上可先用网页版 + CLI 组合。</p>
+    <div class="warn">
+      <p><b>只从官方下载。</b>第三方下载站的「Codex 安装包」很多是捆绑软件甚至木马，搜到也不要点。</p>
+    </div>
+  </section>
+
+  <section class="step glass" id="step4">
+    <span class="step-no">第 4 步</span>
+    <h2>登录与上手</h2>
+    <ol>
+      <li><b>点哪里</b>：打开桌面应用，用第 1 步的同一种方式登录（邮箱/Google/Apple 别选错）。</li>
+      <li><b>看到什么</b>：主界面左侧有 Chat / Codex 等入口，点 <b>Codex</b>。</li>
+      <li><b>点哪里</b>：打开一个项目文件夹（你想让它帮忙写代码的目录），新建任务。</li>
+      <li><b>发第一个任务</b>：比如「帮我看一下这个项目是做什么的，列出主要文件」或「给这个项目写一个 README」。它会先读代码，改动前给你看确认。</li>
+    </ol>
+    <figure class="demo glass">
+      <div class="mock" role="img" aria-label="桌面应用侧边栏选 Codex 示意图">
+        <div class="bar"><i></i><i></i><i></i><span class="url">ChatGPT 桌面应用</span></div>
+        <div class="app">
+          <div class="side">
+            <div class="item">Chat</div>
+            <div class="item hl">Codex</div>
+            <div class="item">项目文件夹</div>
+            <div class="item">设置</div>
+          </div>
+          <div class="main">
+            <div class="bubble">帮我看一下这个项目是做什么的</div>
+            <div class="bubble">好的，我先读一下目录结构…</div>
+          </div>
+        </div>
+      </div>
+      <figcaption>图 4 · 桌面应用示意图（非真实截图）：登录后在侧边栏选 Codex，打开项目文件夹发任务</figcaption>
+    </figure>
+    <div class="warn">
+      <p><b>登录时弹手机验证？</b>这是场景 C 说的时刻。+86 过不了、接码号风险大；优先确认账号是否已开 Plus、节点是否稳定，实在过不了就先用网页版，或联系官方支持。不要反复乱试，次数多了更难过。</p>
+    </div>
+    <p>进阶可选：Codex 也有命令行版（CLI）与 IDE 扩展，适合终端党，需要 Plus 或自己的 API key，按官方文档安装即可；创建第一个 API key 时也可能要求手机验证，规则同场景 C。</p>
+  </section>
+
+
+  <section class="step glass" id="phone">
+    <span class="step-no">进阶</span>
+    <h2>长期海外手机号方案</h2>
+    <p>先讲清为什么不靠接码：一次性号码用完就被回收，以后找回账号、安全验证时收不到码；验证码送达率不稳定；绑定陌生人号码的账号还有被封风险。真正稳定的方案，是<b>自己长期持有一张海外运营商号码</b>，号码归你、能反复收码、能保号。</p>
+    <p>下面是 2026 年 12 月行情整理，<b>价格与规则以各运营商官网为准</b>，下单前务必再核对：</p>
+    <div class="table-wrap glass">
+      <table>
+        <thead><tr><th>方案</th><th>费用</th><th>特点</th><th>注意</th></tr></thead>
+        <tbody>
+          <tr><td><b>美国 Tello eSIM</b></td><td>约 $5/月</td><td>支持 Wi-Fi Calling，可收短信</td><td>需手机支持 eSIM；<b>国行 iPhone 不支持 eSIM</b></td></tr>
+          <tr><td><b>美国 Ultra Mobile PayGo</b></td><td>$3/月</td><td>实体卡，月租低</td><td>依赖 Wi-Fi Calling 收短信，国行 iPhone 难开</td></tr>
+          <tr><td><b>Saily 美国号</b></td><td>$0.99/月</td><td>便宜，仅收短信</td><td>需实名；OpenAI 是否接受<b>待实测</b>，别当主力号押注</td></tr>
+          <tr><td><b>英国 giffgaff</b></td><td>—</td><td>曾是保号首选</td><td>2026 年 7 月起长期不在英国的号码会被回收，<b>不建议新购</b></td></tr>
+          <tr><td><b>香港卡</b></td><td>—</td><td>保号便宜</td><td>香港不在 OpenAI 支持名单，<b>注册不了 ChatGPT，不要买</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>怎么选</h3>
+    <ol>
+      <li><b>先看手机</b>：是否支持 eSIM、能否开 Wi-Fi Calling。这两项决定你能选哪类卡，国行 iPhone 限制最多。</li>
+      <li><b>再看预算</b>：长期持有是按月/按年持续支出，$3–5/月是常见区间；只为一次验证买长期号，要想清是否划算。</li>
+      <li><b>最后看保号规则</b>：月租是否自动扣款、余额不足会怎样、多久不用会被回收。开卡后立刻设保号提醒，别让号码悄悄失效。</li>
+    </ol>
+    <div class="tip">
+      <p><b>顺序提醒：</b>多数人注册根本用不上手机号。先按前面流程注册、（可选）开 Plus、登录 Codex，真弹手机验证再考虑长期号，不要一上来就买卡。</p>
+    </div>
+  </section>
+
+  <section class="step glass-elevated" id="service">
+    <span class="step-no">一对一协助</span>
+    <h2>一对一协助开通</h2>
+    <p>教程看不懂、卡在某一步、或者想有人陪着把全流程跑完，可以找站长一对一协助。</p>
+    <div class="service-grid">
+      <article class="service-card glass">
+        <h3>协助内容</h3>
+        <ul>
+          <li><b>网络环境协助配置</b>：用你自己的订阅/工具，协助选地区、固定节点、调分流规则、测出口是否稳定、排查地区不支持报错；</li>
+          <li>协助选卡、激活海外手机号、设置保号提醒；</li>
+          <li>协助注册 ChatGPT、选择开通 Plus 的支付路径；</li>
+          <li>下载安装 Codex、登录上手、报错排查。</li>
+        </ul>
+      </article>
+      <article class="service-card glass">
+        <h3>边界先说清</h3>
+        <ul>
+          <li>号码与账号均用<b>客户本人真实信息</b>开通、归客户本人所有；</li>
+          <li>站长<b>不代开、不出售号码，不经手验证码和密码</b>；</li>
+          <li>站长<b>不提供、不出售 VPN 节点</b>，只协助配置客户自己的网络工具；</li>
+          <li>不承诺验证必过——是否弹手机验证由 OpenAI 决定；</li>
+          <li>Plus 订阅费、号码月租由客户自付。</li>
+        </ul>
+      </article>
+    </div>
+    <h3>流程</h3>
+    <ol>
+      <li><b>联系站长说明情况</b>：手机型号、是否有网络环境、是否已有账号；</li>
+      <li><b>评估方案</b>：先判断卡点在哪、要不要长期号、走哪条支付路径；</li>
+      <li><b>陪跑操作</b>：一步步陪你完成注册、开通、安装；</li>
+      <li><b>交付与保号提醒</b>：确认能正常使用，并设好号码保号提醒。</li>
+    </ol>
+    <div class="service-grid">
+      <article class="service-card glass">
+        <h3>价格</h3>
+        <ul>
+          <li>单项排查（卡在某一步）：<b>¥49</b></li>
+          <li>全流程陪跑（网络配置 + 注册 + Plus + Codex 安装）：<b>¥149</b></li>
+          <li>全流程 + 海外号协助（选卡、激活、保号）：<b>¥199</b></li>
+          <li>Plus 订阅费、号码月租由客户自付，不含在内。</li>
+        </ul>
+      </article>
+      <article class="service-card glass">
+        <h3>联系方式</h3>
+        <p>微信：<b>zyhyy1123</b>（添加请备注「GPT教程」）</p>
+        <p>先说明你的情况：手机型号、是否有网络环境、是否已有账号，我评估后再开始。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="step glass-elevated faq" id="faq">
+    <span class="step-no">FAQ</span>
+    <h2>常见问题</h2>
+    <details class="glass">
+      <summary>没有 VPN / 网络环境怎么办？</summary>
+      <p>这是前置条件：ChatGPT 在中国大陆、香港不在 OpenAI 支持地区名单，环境不对页面打不开或报地区错误，不要反复重试注册。先自查能否打开 chatgpt.com、出口地区是否支持、节点是否固定。本站不推荐具体服务商；需要一对一协助配置环境可联系站长（见<a href="#service">一对一协助开通</a>）。</p>
+    </details>
+    <details class="glass">
+      <summary>只有中国手机号，能注册吗？</summary>
+      <p>能。注册 ChatGPT 一般不需要手机验证，邮箱验证即可。手机验证只可能在登录 Codex 桌面端/CLI、创建第一个 API key 时出现，且 +86 不被接受。完整处理路径见<a href="#scenes">场景 C</a>。</p>
+    </details>
+    <details class="glass">
+      <summary>接码平台靠谱吗？</summary>
+      <p>不推荐。一次性号码会被回收，以后找回/安全验证收不到码；送达率低；绑定陌生人号码的账号可能被封；平台多半不负责。本站不提供也不推荐接码服务。账号是长期资产，别绑一次性号码。</p>
+    </details>
+    <details class="glass">
+      <summary>提示「地区不支持 / not available in your country」？</summary>
+      <p>说明当前出口地区不在支持名单（中国大陆、香港都不行）。换到支持地区的稳定节点再打开，不要在错误地区反复点注册。</p>
+    </details>
+    <details class="glass">
+      <summary>注册被拒 / 页面打不开怎么办？</summary>
+      <p>先确认出口地区支持且全程固定同一节点。被拒多半是节点 IP 被标记，换干净稳定的节点、清缓存后隔一段时间重试。不要短时间内反复注册尝试。</p>
+    </details>
+    <details class="glass">
+      <summary>邮箱验证码收不到？</summary>
+      <p>先看垃圾邮件文件夹；等一两分钟再点重发，不要连点。还不行换一个邮箱，或改用 Google / Apple 登录注册。</p>
+    </details>
+    <details class="glass">
+      <summary>付款被拒怎么办？</summary>
+      <p>国内双币卡被 Stripe 拒是常态。换海外发行的 Visa/Mastercard，或走 iOS 内购（美区 Apple ID 余额）、Google Play 内购。不要找代充。</p>
+    </details>
+    <details class="glass">
+      <summary>桌面端登录弹手机验证？</summary>
+      <p>先确认顺序：注册 →（可选）开 Plus → 再登桌面端，有概率不弹。弹了的话 +86 过不了、座机/VoIP/Google Voice 不支持，只认支持地区真实手机号（一个号最多验证 3 次）。没有就先用网页版，或联系官方支持。详见<a href="#scenes">场景 C</a>。</p>
+    </details>
+    <details class="glass">
+      <summary>下载很慢 / 装不上？</summary>
+      <p>确认网络稳定；Windows 优先 Microsoft Store 或 winget；核对系统版本（Win10 19041+、macOS 14+）。只从 <a href="https://chatgpt.com/download" target="_blank" rel="noopener">chatgpt.com/download</a> 下载。</p>
+    </details>
+    <details class="glass">
+      <summary>账号被封了 / 怎么做好安全设置？</summary>
+      <p>预防为主：开启双重验证（2FA）或 Passkey；密码不与其它网站重复；不要共享账号、不要用接码号/代充，这些都是封号高发原因。真被封只能走 OpenAI 官方申诉渠道，本站帮不上解封。</p>
+    </details>
+  </section>
+
+  <footer class="glass">
+    <div class="row">
+      <b>aichat-dev.loc.cc</b>
+      <span>更新日期：2026-12-28 v2 · <a href="index.html">返回主页</a></span>
+    </div>
+    <p class="disclaimer">免责声明：本站为个人教程站，非 OpenAI 官方。ChatGPT 在中国大陆、香港不在 OpenAI 支持地区名单；注册、订阅与下载流程、价格和系统要求均以 OpenAI 官网（chatgpt.com）最新说明为准。请使用本人真实信息注册并遵守 OpenAI 服务条款与当地法律法规。</p>
+  </footer>
+</div>
+</body>
+</html>
